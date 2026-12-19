@@ -3,6 +3,14 @@
 {% block titulo %}{{ titulo }}{% endblock %}
 
 {% block contenido %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
 <div class="row">
     <div class="col-12">
         <nav aria-label="breadcrumb">
@@ -47,22 +55,24 @@
             </div>
         </div>
         
-        <!-- Formulario para agregar gastos -->
-        <div class="card mt-4">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Agregar gasto personalizado</h5>
-            </div>
-            <div class="card-body">
-                <form method="post">
-                    {% csrf_token %}
-                    {{ gastos_form.as_p }}
-                    <button type="submit" name="agregar_gasto" class="btn btn-success w-100">
-                        <i class="fas fa-plus"></i> Agregar gasto
-                    </button>
-                </form>
-            </div>
-        </div>
+       {% if destino %}
+<div class="card mt-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Agregar gasto personalizado</h5>
     </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="destino" value="{{ destino.id }}">
+            {{ gastos_form.as_p }}
+            <button type="submit" name="agregar_gasto" class="btn btn-success w-100">
+                <i class="fas fa-plus"></i> Agregar gasto
+            </button>
+        </form>
+    </div>
+</div>
+{% endif %}
+</div>
     
     <div class="col-md-6">
         {% if resultado %}
@@ -81,6 +91,10 @@
                     <li class="list-group-item d-flex justify-content-between">
                         <span><i class="fas fa-coins"></i> Costo base</span>
                         <strong>${{ resultado.costo_base|floatformat:2 }} {{ resultado.destino.moneda_local }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Gastos personalizados</span>
+                        <strong>${{ resultado.gastos_extra }} {{ resultado.destino.moneda_local }}</strong>
                     </li>
                     <li class="list-group-item d-flex justify-content-between">
                         <span><i class="fas fa-exchange-alt"></i> Tasa de cambio</span>

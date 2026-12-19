@@ -49,8 +49,7 @@
         </div>
         <div class="card-body">
             <p class="fw-bold">¿Listo para planificar tu viaje a {{ destino.nombre }}?</p>
-            <a href="{% url 'planificar_viaje_destino' destino.id %}" class="btn btn-primary w-100">
-                <i class="fas fa-plane"></i> Planificar ahora
+            <a href="{% url 'planificar_viaje' destino.id %}" class="btn btn-primary w-100">                <i class="fas fa-plane"></i> Planificar ahora
             </a>
             <hr>
             <ul class="text-muted small">
